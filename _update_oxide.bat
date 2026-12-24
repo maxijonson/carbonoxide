@@ -53,8 +53,11 @@ if errorlevel 1 (
 )
 
 @REM Download latest Oxide build for the tag (release or staging)
-echo Downloading Oxide
-powershell -Command "(New-Object Net.WebClient).DownloadFile('https://downloads.oxidemod.com/artifacts/Oxide.Rust/%TAG%/Oxide.Rust.zip', '%root%\oxide.zip')"
+@REM GitHub for release: the artifacts "release" zip can be built for a newer Rust than steam's public branch, and the server then hangs on boot
+set OXIDE=https://downloads.oxidemod.com/artifacts/Oxide.Rust/%TAG%/Oxide.Rust.zip
+if "%TAG%" EQU "release" set OXIDE=https://github.com/OxideMod/Oxide.Rust/releases/latest/download/Oxide.Rust.zip
+echo Downloading %OXIDE%
+powershell -Command "(New-Object Net.WebClient).DownloadFile('%OXIDE%', '%root%\oxide.zip')"
 
 @REM Extract it in the server folder
 echo Extracting Oxide
